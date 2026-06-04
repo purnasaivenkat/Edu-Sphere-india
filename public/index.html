@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere India | College Search, Discovery & Comparison Platform</title>
+  <!-- Google Fonts: Plus Jakarta Sans for UI, Outfit for Headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Glassmorphic Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo" id="nav-logo">
+        <div class="logo-icon">
+          <i data-lucide="graduation-cap"></i>
+        </div>
+        <span class="logo-text">EduSphere <span>India</span></span>
+      </div>
+      
+      <div class="nav-links">
+        <button class="nav-link active" data-tab="explore">
+          <i data-lucide="compass"></i> Explore Colleges
+        </button>
+        <button class="nav-link" data-tab="predictor">
+          <i data-lucide="sliders"></i> Admission Predictor
+        </button>
+        <button class="nav-link" data-tab="shortlist">
+          <i data-lucide="bookmark"></i> Shortlist (<span id="shortlist-count">0</span>)
+        </button>
+        <a href="/admin.html" class="nav-link">
+          <i data-lucide="layout-dashboard"></i> Admin Portal
+        </a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" title="Toggle Light/Dark Theme">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Hero Banner Section -->
+  <header class="hero-section" id="hero-banner">
+    <div class="hero-glow"></div>
+    <div class="hero-container">
+      <span class="hero-badge">Discover Your Ideal Campus</span>
+      <h1>Unlocking India's Best Higher Education Opportunities</h1>
+      <p>Discover courses, compare structures, predict admissions, and get direct contact details for 50+ premium Indian universities and institutes in a single clicks.</p>
+      
+      <div class="hero-search">
+        <div class="search-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input type="text" id="hero-search-input" placeholder="Search by college name, city, state, or courses...">
+          <button id="hero-search-btn">Search</button>
+        </div>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-item">
+          <h3>50+</h3>
+          <p>Top Institutions</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <h3>15+</h3>
+          <p>States Covered</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <h3>6+</h3>
+          <p>Academic Streams</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Verified Contacts</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Layout Shell -->
+  <main class="app-container">
+    
+    <!-- Tab 1: Explore & Discover Colleges -->
+    <section id="explore-tab" class="tab-panel active">
+      <div class="discover-layout">
+        
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+          <div class="filters-header">
+            <h3><i data-lucide="filter"></i> Filters</h3>
+            <button id="clear-filters" class="btn-text">Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-stream">Stream / Discipline</label>
+            <div class="select-wrapper">
+              <i data-lucide="book-open" class="select-icon"></i>
+              <select id="filter-stream">
+                <option value="">All Streams</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Management">Management</option>
+                <option value="Science">Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Arts">Arts</option>
+                <option value="Law">Law</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="filter-state">State Location</label>
+            <div class="select-wrapper">
+              <i data-lucide="map-pin" class="select-icon"></i>
+              <select id="filter-state">
+                <option value="">All States</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Gujarat">Gujarat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label>Institution Type</label>
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" name="type" value="Public" checked>
+                <span class="checkmark"></span> Public / Govt
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="type" value="Private" checked>
+                <span class="checkmark"></span> Private
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="type" value="Autonomous" checked>
+                <span class="checkmark"></span> Autonomous / Deemed
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="slider-header">
+              <label for="filter-fees">Max Annual Fee</label>
+              <span id="fees-value">₹20 Lakhs</span>
+            </div>
+            <input type="range" id="filter-fees" min="1000" max="2500000" step="10000" value="2500000">
+            <div class="slider-labels">
+              <span>₹1k</span>
+              <span>₹25L</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <div class="slider-header">
+              <label for="filter-rank">Max NIRF Rank</label>
+              <span id="rank-value">100</span>
+            </div>
+            <input type="range" id="filter-rank" min="1" max="100" value="100">
+            <div class="slider-labels">
+              <span>Rank 1</span>
+              <span>Rank 100</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Listing Panel -->
+        <section class="listing-panel">
+          <div class="listing-toolbar">
+            <div class="listing-info">
+              Showing <span id="results-count" class="count-badge">0</span> institutions
+            </div>
+            <div class="listing-sort">
+              <label for="sort-select">Sort By</label>
+              <div class="select-wrapper borderless">
+                <select id="sort-select">
+                  <option value="rank-asc">NIRF Rank: Low to High</option>
+                  <option value="rating-desc">Rating: High to Low</option>
+                  <option value="fees-asc">Annual Fees: Low to High</option>
+                  <option value="package-desc">Average Package: High to Low</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state hidden">
+            <i data-lucide="search-code"></i>
+            <h3>No Colleges Found</h3>
+            <p>We couldn't find any institutions matching your criteria. Try adjusting filters or search parameters.</p>
+            <button id="reset-filters-btn" class="btn-primary-outline">Reset All Filters</button>
+          </div>
+
+          <!-- Loader -->
+          <div id="loader" class="loader-container">
+            <div class="spinner"></div>
+            <p>Fetching Colleges...</p>
+          </div>
+
+          <!-- College Card Grid -->
+          <div id="college-grid" class="college-grid"></div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- Tab 2: Admission Predictor -->
+    <section id="predictor-tab" class="tab-panel">
+      <div class="predictor-container">
+        <div class="predictor-card">
+          <div class="predictor-intro">
+            <h2><i data-lucide="sparkles"></i> AI Admission Chance Predictor</h2>
+            <p>Evaluate your chances of securing admissions in Indian universities based on national level exams or board exam percentages. Fill in your details below.</p>
+          </div>
+
+          <form id="predictor-form" class="predictor-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="predict-exam">Select Exam</label>
+                <div class="select-wrapper">
+                  <i data-lucide="award" class="select-icon"></i>
+                  <select id="predict-exam" required>
+                    <option value="" disabled selected>Choose Entrance Exam</option>
+                    <option value="JEE">JEE Advanced/Mains (Engineering Rank)</option>
+                    <option value="NEET">NEET UG (Medical Rank)</option>
+                    <option value="12th">12th Board Exams (Percentage)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="predict-score" id="score-label">Your Score / Rank</label>
+                <input type="number" id="predict-score" placeholder="e.g. 5000" min="1" step="any" required>
+                <small id="score-help" class="form-help">Enter your general/common rank (CRL) or percentage.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="predict-stream">Preferred Stream</label>
+                <div class="select-wrapper">
+                  <i data-lucide="book-open" class="select-icon"></i>
+                  <select id="predict-stream" required>
+                    <option value="" disabled selected>Choose Preferred Field</option>
+                    <option value="Engineering">Engineering & Technology</option>
+                    <option value="Medicine">Medicine & Surgery</option>
+                    <option value="Science">Sciences (B.Sc / Research)</option>
+                    <option value="Management">Management (BBA/MBA)</option>
+                    <option value="Arts">Humanities & Arts</option>
+                    <option value="Law">Law & Legal Studies</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-block">
+              <i data-lucide="calculator"></i> Predict My Eligibility
+            </button>
+          </form>
+        </div>
+
+        <!-- Prediction Results Dashboard -->
+        <div id="predictor-results" class="predictor-results hidden">
+          <h2>Your Eligibility Dashboard</h2>
+          <div class="results-grid">
+            <!-- Dream category -->
+            <div class="result-category dream">
+              <div class="category-header">
+                <span class="badge dream-badge">Dream</span>
+                <h3>High Cut-off / Stretch</h3>
+                <p>Excellent stretch targets. Hard to enter, but worth applying if you clear cutoffs.</p>
+              </div>
+              <div class="colleges-list" id="dream-list"></div>
+            </div>
+
+            <!-- Reach category -->
+            <div class="result-category reach">
+              <div class="category-header">
+                <span class="badge reach-badge">Reach</span>
+                <h3>Competitive Match</h3>
+                <p>Highly realistic matches. Excellent chance of admission with standard application protocols.</p>
+              </div>
+              <div class="colleges-list" id="reach-list"></div>
+            </div>
+
+            <!-- Safe category -->
+            <div class="result-category safe">
+              <div class="category-header">
+                <span class="badge safe-badge">Safe</span>
+                <h3>Secure Option</h3>
+                <p>Safety net colleges. High likelihood of immediate selection based on scores.</p>
+              </div>
+              <div class="colleges-list" id="safe-list"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Tab 3: Shortlist Panel -->
+    <section id="shortlist-tab" class="tab-panel">
+      <div class="shortlist-container">
+        <div class="shortlist-intro">
+          <h2>Your Shortlisted Institutions</h2>
+          <p>Keep track of colleges you are interested in. Add them from the explore page, compare their stats, or contact them directly.</p>
+        </div>
+
+        <div id="shortlist-empty" class="empty-state">
+          <i data-lucide="bookmark-minus"></i>
+          <h3>No Shortlisted Colleges</h3>
+          <p>Browse through our collection on the explore tab and click the bookmark button on any college card.</p>
+          <button class="btn-primary" id="go-explore-btn">Go to Explore</button>
+        </div>
+
+        <div id="shortlist-grid" class="college-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Compare Bar -->
+  <div id="compare-bar" class="compare-bar hidden">
+    <div class="compare-bar-container">
+      <div class="compare-bar-info">
+        <i data-lucide="git-compare"></i>
+        <span>Select colleges to compare: <strong id="compare-count">0 / 3</strong></span>
+      </div>
+      <div class="compare-thumbnails" id="compare-thumbnails"></div>
+      <div class="compare-bar-actions">
+        <button id="clear-compare-btn" class="btn-text">Clear</button>
+        <button id="open-compare-btn" class="btn-primary" disabled>Compare Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- College Comparison Modal -->
+  <div id="compare-modal" class="modal-overlay hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2>College Comparison Matrix</h2>
+        <button class="close-btn" id="close-compare-modal">&times;</button>
+      </div>
+      <div class="modal-body overflow-x">
+        <table class="compare-table" id="compare-matrix-table">
+          <thead>
+            <tr id="compare-table-head">
+              <!-- Dynamically populated headers -->
+            </tr>
+          </thead>
+          <tbody id="compare-table-body">
+            <!-- Dynamically populated comparison parameters -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed College Modal -->
+  <div id="details-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-header-college">
+          <h2 id="modal-college-name">College Name</h2>
+          <p id="modal-college-location"><i data-lucide="map-pin"></i> Location, State</p>
+        </div>
+        <button class="close-btn" id="close-details-modal">&times;</button>
+      </div>
+
+      <div class="modal-body scrollable">
+        <!-- Banner Image -->
+        <div class="modal-banner">
+          <img id="modal-college-image" src="" alt="College Campus Image">
+          <div class="modal-quick-badges">
+            <span class="badge" id="modal-college-type">Public</span>
+            <span class="badge rank-badge" id="modal-college-rank">NIRF Rank: 1</span>
+            <span class="badge rating-badge" id="modal-college-rating">★ 4.8</span>
+          </div>
+        </div>
+
+        <div class="modal-grid">
+          <!-- Left Column (Academics & Placements) -->
+          <div class="modal-col-left">
+            <section class="details-section">
+              <h3>Institution Description</h3>
+              <p id="modal-college-desc" class="lead-text">Detailed Description text goes here...</p>
+            </section>
+
+            <section class="details-section">
+              <h3>Courses & Fee Details</h3>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Course Name</th>
+                      <th>Level</th>
+                      <th>Duration</th>
+                      <th>Annual Fee</th>
+                      <th>Eligibility Criteria</th>
+                    </tr>
+                  </thead>
+                  <tbody id="modal-courses-tbody">
+                    <!-- Dynamically populated courses -->
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="details-section">
+              <h3>Placements & Career Records</h3>
+              <div class="placement-stats-container">
+                <div class="package-capsules">
+                  <div class="package-cap average">
+                    <span class="cap-lbl">Average CTC</span>
+                    <span class="cap-val" id="modal-avg-package">21.8 LPA</span>
+                  </div>
+                  <div class="package-cap highest">
+                    <span class="cap-lbl">Highest CTC</span>
+                    <span class="cap-val" id="modal-high-package">85.0 LPA</span>
+                  </div>
+                </div>
+                <div class="recruiters-block">
+                  <h4>Key Recruiting Corporate Partners:</h4>
+                  <p id="modal-recruiters">Google, Microsoft, Qualcom, etc.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column (Facilities & Contacts) -->
+          <div class="modal-col-right">
+            <section class="details-section">
+              <h3>Campus Facilities</h3>
+              <div class="facilities-grid" id="modal-facilities-container">
+                <!-- Dynamically populated facility items -->
+              </div>
+            </section>
+
+            <section class="details-section contact-info-section">
+              <h3>Official Contact Details</h3>
+              <ul class="contact-list">
+                <li>
+                  <i data-lucide="mail"></i>
+                  <div>
+                    <span>Official Email</span>
+                    <a href="" id="modal-contact-email">admissions@iitb.ac.in</a>
+                  </div>
+                </li>
+                <li>
+                  <i data-lucide="phone"></i>
+                  <div>
+                    <span>Telephone Office</span>
+                    <span id="modal-contact-phone">+91-22-2572-2545</span>
+                  </div>
+                </li>
+                <li>
+                  <i data-lucide="globe"></i>
+                  <div>
+                    <span>Official Portal</span>
+                    <a href="" target="_blank" id="modal-contact-web">www.iitb.ac.in</a>
+                  </div>
+                </li>
+                <li>
+                  <i data-lucide="navigation"></i>
+                  <div>
+                    <span>Postal Address</span>
+                    <address id="modal-contact-address">Powai, Mumbai, 400076</address>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Enquiry Form -->
+            <section class="details-section enquiry-section">
+              <h3>Submit an Enquiry</h3>
+              <p class="section-help">Direct your questions about courses, intake, or eligibility criteria to the admissions desk.</p>
+              
+              <form id="enquiry-form" class="enquiry-form">
+                <input type="hidden" id="enquiry-college-id">
+                
+                <div class="form-group">
+                  <label for="enquiry-name">Your Full Name</label>
+                  <input type="text" id="enquiry-name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="enquiry-email">Email Address</label>
+                    <input type="email" id="enquiry-email" required placeholder="john@example.com">
+                  </div>
+                  <div class="form-group">
+                    <label for="enquiry-phone">Phone Number (Optional)</label>
+                    <input type="tel" id="enquiry-phone" placeholder="9876543210">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="enquiry-message">Enquiry Message</label>
+                  <textarea id="enquiry-message" rows="4" required placeholder="Query about eligibility, admission dates, or scholarships..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block">
+                  <i data-lucide="send"></i> Send Enquiry
+                </button>
+              </form>
+              <div id="enquiry-success" class="alert-success hidden">
+                <i data-lucide="check-circle"></i>
+                <p>Enquiry submitted successfully! The institution admissions office will contact you.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
